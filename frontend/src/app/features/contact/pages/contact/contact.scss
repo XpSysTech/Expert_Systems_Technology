@@ -1,1 +1,12 @@
-:host { display: block; }
+.contact-layout { display: grid; gap: clamp(2rem, 6vw, 6rem); }
+aside, address { display: grid; align-content: start; gap: .75rem; }
+address { font-style: normal; }
+fieldset { display: grid; justify-items: stretch; gap: 1rem; border: 0; margin: 0; padding: 0; min-inline-size: 0; }
+legend { padding: 0; margin-bottom: .75rem; }
+fieldset xpsys-button { justify-self: start; }
+.consent { display: grid; gap: .35rem; }
+.consent label { display: flex; align-items: baseline; gap: .4rem; }
+.consent a { justify-self: start; }
+.draft { border-top: 1px solid var(--xpsys-color-border); padding-top: 1rem; }
+.draft .action-link { justify-self: start; }
+@media (min-width: 53rem) { .contact-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); } }

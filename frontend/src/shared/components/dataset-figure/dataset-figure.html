@@ -1,0 +1,37 @@
+@let data = dataset();
+<figure class="dataset">
+  <figcaption>
+    <p class="eyebrow">{{ data.classification }}</p>
+    <h3>{{ data.title }}</h3>
+    <p>{{ data.definition }}</p>
+  </figcaption>
+  @if (data.kind === 'comparison') {
+    <xpsys-chart title="Measured values" [description]="data.unit" [values]="data.values" />
+  } @else {
+    <p class="meta">Darker cells indicate larger values. Values are in {{ data.unit }}.</p>
+    <div class="scroll-table">
+      <xpsys-table [label]="data.title">
+        <table>
+          <thead><tr><th scope="col">Series</th>@for (column of data.columns; track column) { <th scope="col">{{ column }}</th> }</tr></thead>
+          <tbody>
+            @for (row of data.rows; track row.label) {
+              <tr><th scope="row">{{ row.label }}</th>
+                @for (value of row.values; track $index) {
+                  <td [style.--cell-intensity]="intensity(value) + '%'">{{ value }}</td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </xpsys-table>
+    </div>
+  }
+  <p>{{ data.interpretation }}</p>
+  <dl>
+    <div><dt>Source</dt><dd>{{ data.source }}</dd></div>
+    <div><dt>Method</dt><dd>{{ data.methodology }}</dd></div>
+    <div><dt>Period</dt><dd>{{ data.period }}</dd></div>
+    <div><dt>Updated</dt><dd><time [attr.datetime]="data.updatedAt">{{ data.updatedAt | publicDate }}</time></dd></div>
+    <div><dt>Limitations</dt><dd>{{ data.limitations }}</dd></div>
+  </dl>
+</figure>

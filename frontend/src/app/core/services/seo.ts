@@ -1,7 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { inject, Injectable } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
-import { ActivatedRouteSnapshot } from '@angular/router';
+import type { ActivatedRouteSnapshot } from '@angular/router';
 
 const PUBLIC_ORIGIN = 'https://www.xpsystech.com';
 
@@ -19,31 +19,40 @@ export class Seo {
 
   apply(route: SeoRouteSnapshot, navigationUrl: string): void {
     const activeRoute = this.deepestRoute(route);
-    const pageTitle = activeRoute.title;
+    const title = activeRoute.title;
     const description = activeRoute.data['description'];
+    const canonical = this.canonicalFor(navigationUrl);
 
-    if (typeof pageTitle === 'string' && pageTitle.trim().length > 0) {
-      this.title.setTitle(pageTitle);
+    if (title) {
+      this.title.setTitle(title);
+      this.meta.updateTag({ property: 'og:title', content: title });
+      this.meta.updateTag({ name: 'twitter:title', content: title });
     }
-
-    if (typeof description === 'string' && description.trim().length > 0) {
+    if (typeof description === 'string') {
       this.meta.updateTag({ name: 'description', content: description });
+      this.meta.updateTag({ property: 'og:description', content: description });
+      this.meta.updateTag({ name: 'twitter:description', content: description });
     }
 
-    this.setCanonical(this.canonicalFor(navigationUrl));
+    this.meta.updateTag({ property: 'og:url', content: canonical });
+    this.meta.updateTag({ property: 'og:type', content: activeRoute.data['publicationType'] === 'article' ? 'article' : 'website' });
+    if (activeRoute.data['noindex'] === true) {
+      this.meta.updateTag({ name: 'robots', content: 'noindex' });
+    } else {
+      this.meta.removeTag('name="robots"');
+    }
+    this.setCanonical(canonical);
   }
 
   canonicalFor(navigationUrl: string): string {
     const path = navigationUrl.split(/[?#]/, 1)[0] || '/';
     const normalizedPath = path === '/' ? '/' : path.replace(/\/+$/, '');
-    return `${PUBLIC_ORIGIN}${normalizedPath.startsWith('/') ? normalizedPath : `/${normalizedPath}`}`;
+    return PUBLIC_ORIGIN + (normalizedPath.startsWith('/') ? normalizedPath : '/' + normalizedPath);
   }
 
   private deepestRoute(route: SeoRouteSnapshot): SeoRouteSnapshot {
     let current = route;
-    while (current.firstChild) {
-      current = current.firstChild;
-    }
+    while (current.firstChild) current = current.firstChild;
     return current;
   }
 

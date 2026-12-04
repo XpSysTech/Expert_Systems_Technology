@@ -1,0 +1,23 @@
+<ul>
+  @for (item of publications(); track item.id) {
+    <li>
+      <div class="meta publication-meta">
+        <span>{{ item.type }}</span><time [attr.datetime]="item.publishedAt">{{ item.publishedAt | publicDate }}</time>
+      </div>
+      <div class="prose">
+        <h3><a class="text-link" [routerLink]="publicationPath(item)">{{ item.title }}</a></h3>
+        <p>{{ item.abstract }}</p>
+        @if (item.projectIds.length) {
+          <div class="tags meta">
+            @for (projectId of item.projectIds; track projectId) {
+              @if (projects.get(projectId); as project) { <a [routerLink]="projectPath(project)">{{ project.name }}</a> }
+            }
+          </div>
+        }
+      </div>
+      @if (media.get(item.coverMediaId ?? ''); as cover) {
+        <img [ngSrc]="cover.src" [width]="cover.width" [height]="cover.height" [alt]="cover.alt" />
+      }
+    </li>
+  }
+</ul>

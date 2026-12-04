@@ -1,28 +1,20 @@
-<main>
-  <header class="policy-hero">
-    <div class="xpsys-container">
-      <p class="xpsys-kicker text-brand-red">{{ policy.eyebrow }}</p>
-      <div class="policy-hero__grid">
-        <h1 class="xpsys-heading">{{ policy.title }}</h1>
-        <div>
-          <p class="xpsys-lead">{{ policy.introduction }}</p>
-          <p class="policy-updated">Last updated {{ policy.updated }}</p>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <div class="xpsys-container policy-layout">
+<header class="site-width page-heading">
+  <p class="eyebrow">{{ policy.eyebrow }}</p>
+  <h1>{{ policy.title }}</h1>
+  <p class="intro">{{ policy.introduction }}</p>
+  <p class="meta">Last updated {{ policy.updated }}</p>
+</header>
+<div class="section-rule section-pad">
+  <div class="site-width policy-layout">
     <nav aria-label="Legal pages" class="policy-nav">
-      <a routerLink="/legal/privacy" routerLinkActive="is-active">Privacy</a>
-      <a routerLink="/legal/terms" routerLinkActive="is-active">Terms</a>
-      <a routerLink="/legal/accessibility" routerLinkActive="is-active">Accessibility</a>
-      <a routerLink="/sitemap" routerLinkActive="is-active">Sitemap</a>
+      <a routerLink="/legal/privacy" routerLinkActive="is-active" ariaCurrentWhenActive="page">Privacy</a>
+      <a routerLink="/legal/terms" routerLinkActive="is-active" ariaCurrentWhenActive="page">Terms</a>
+      <a routerLink="/legal/accessibility" routerLinkActive="is-active" ariaCurrentWhenActive="page">Accessibility</a>
+      <a routerLink="/sitemap" routerLinkActive="is-active" ariaCurrentWhenActive="page">Sitemap</a>
     </nav>
     <article class="policy-content">
       @for (section of policy.sections; track section.title; let index = $index) {
-        <section [attr.aria-labelledby]="'policy-section-' + index">
-          <p class="xpsys-kicker text-brand-red">{{ (index + 1).toString().padStart(2, '0') }}</p>
+        <section class="prose" [attr.aria-labelledby]="'policy-section-' + index">
           <h2 [id]="'policy-section-' + index">{{ section.title }}</h2>
           @for (paragraph of section.paragraphs; track paragraph) { <p>{{ paragraph }}</p> }
           @if (section.items) {
@@ -30,7 +22,7 @@
           }
         </section>
       }
-      <a class="xpsys-button" routerLink="/contact"><span>Contact XpSys</span><span aria-hidden="true">→</span></a>
+      <a class="text-link" routerLink="/contact">Contact Expert Systems Technology</a>
     </article>
   </div>
-</main>
+</div>

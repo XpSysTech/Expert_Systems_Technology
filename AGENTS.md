@@ -13,7 +13,7 @@ This file applies to the whole repository. More specific instructions in `fronte
 - `wrangler.jsonc` — Cloudflare deployment, asset, route, and observability configuration.
 - `package.json` — repository-level build, test, preview, and deployment commands.
 
-The Help Me services listing in `frontend/src/app/features/products/help-me/` is the reference for feature organization: group code by business capability, keep pages explicit, and colocate each component's TypeScript, HTML, SCSS, and test files.
+Keep public site features grouped by their role and colocate each view’s TypeScript, HTML, SCSS, and tests. The Projects feature and docs/INFORMATION-SITE.md describe the current structure.
 
 ## Working agreements
 

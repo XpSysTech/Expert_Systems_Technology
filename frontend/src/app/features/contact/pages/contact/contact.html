@@ -1,52 +1,94 @@
-<section class="border-b border-black/20">
-  <div class="xpsys-container grid min-h-[32rem] content-between gap-12 py-10 md:py-16 lg:grid-cols-[1.4fr_0.8fr]">
-    <div class="self-end">
-      <p class="xpsys-kicker text-[#bc1b20]">EXPERT SYSTEMS TECHNOLOGY / Contact</p>
-      <h1 class="xpsys-display mt-8">Start with the problem.</h1>
-    </div>
-    <p class="self-end border-t border-black/20 pt-5 text-xl leading-snug md:text-2xl lg:border-l lg:border-t-0 lg:pl-8">Choose the enquiry that best matches your intent. We will route it to the right team.</p>
-  </div>
-</section>
-
-<section class="xpsys-section">
-  <div class="xpsys-container grid gap-12 lg:grid-cols-[0.7fr_1.3fr]">
-    <div>
-      <p class="xpsys-kicker">Enquiry routes</p>
-      <div class="mt-6 border-t border-black/25 text-sm">
-        @for (route of ['Product demonstration', 'Managed services', 'Software engineering', 'Partnership', 'General enquiry']; track route) {
-          <p class="border-b border-black/20 py-4">{{ route }}</p>
-        }
+<header class="site-width page-heading">
+  <p class="eyebrow">Expert Systems Technology / Contact</p>
+  <h1>Contact</h1>
+  <p class="intro">Choose a reason to ask a question, discuss our work or get support.</p>
+</header>
+<section class="section-rule section-pad" aria-label="Contact options">
+  <div class="site-width contact-layout">
+    <aside>
+      <h2>Write to us</h2>
+      <address><p>Expert Systems Technology CC<br />Windhoek, Namibia</p><a class="text-link" href="mailto:hello@xpsystech.com">hello@xpsystech.com</a></address>
+    </aside>
+    <div class="form-fields">
+      <div class="form-field">
+        <label for="enquiry-reason">Enquiry reason</label>
+        <xpsys-native-select controlId="enquiry-reason" placeholder="Select a reason" [options]="reasons"
+          [value]="selectedReason()?.value ?? ''" (valueChange)="selectReason($event)" [disabled]="pending()" />
       </div>
-      <address class="mt-10 not-italic text-sm leading-relaxed text-black/65">
-        Expert Systems Technology CC<br />
-        Windhoek, Namibia<br />
-        <a href="mailto:hello@xpsystech.com" class="text-black underline decoration-[#bc1b20] underline-offset-4">hello@xpsystech.com</a>
-      </address>
-    </div>
-
-    <form class="border-t border-black/30 pt-6" (submit)="submitEnquiry($event)">
-      <div class="grid gap-x-7 gap-y-6 md:grid-cols-2">
-        <label class="grid gap-2 text-sm">Name <input class="xpsys-field" name="name" autocomplete="name" required /></label>
-        <label class="grid gap-2 text-sm">Work email <input class="xpsys-field" name="email" type="email" autocomplete="email" required /></label>
-        <label class="grid gap-2 text-sm">Organisation <input class="xpsys-field" name="organisation" autocomplete="organization" /></label>
-        <label class="grid gap-2 text-sm">Enquiry type
-          <select class="xpsys-field" name="type" required>
-            <option value="">Select one</option>
-            <option>Product demonstration</option>
-            <option>Managed services</option>
-            <option>Software engineering</option>
-            <option>Partnership</option>
-            <option>General enquiry</option>
-          </select>
-        </label>
-        <label class="grid gap-2 text-sm md:col-span-2">What do you need to improve?
-          <textarea class="xpsys-field min-h-32 resize-y" name="message" required></textarea>
-        </label>
-      </div>
-      <button type="submit" class="xpsys-button xpsys-button--red mt-8 w-full md:w-auto">Send enquiry <span aria-hidden="true">→</span></button>
-      @if (submitted()) {
-        <p class="mt-5 border-l-2 border-[#bc1b20] pl-4 text-sm" role="status">Thank you. Your enquiry has been captured for this preview; API delivery will be connected next.</p>
+      @if (selectedReason(); as selection) {
+        <form class="form-fields" [formGroup]="form" (ngSubmit)="submit()" [attr.aria-busy]="pending()">
+          <fieldset [disabled]="pending() || submitted()">
+            <legend class="field-legend">Your message</legend>
+            <div class="form-field">
+              <label for="enquiry-name">Name</label>
+              <input id="enquiry-name" formControlName="name" autocomplete="name" required maxlength="160"
+                [attr.aria-invalid]="form.controls.name.touched && form.controls.name.invalid"
+                [attr.aria-describedby]="form.controls.name.touched && form.controls.name.invalid ? 'enquiry-name-error' : null" />
+              @if (form.controls.name.touched && form.controls.name.invalid) { <p class="field-error" id="enquiry-name-error">Enter your name.</p> }
+            </div>
+            <div class="form-field">
+              <label for="enquiry-email">Email</label>
+              <input id="enquiry-email" formControlName="email" type="email" autocomplete="email" required maxlength="254"
+                [attr.aria-invalid]="form.controls.email.touched && form.controls.email.invalid"
+                [attr.aria-describedby]="form.controls.email.touched && form.controls.email.invalid ? 'enquiry-email-error' : null" />
+              @if (form.controls.email.touched && form.controls.email.invalid) { <p class="field-error" id="enquiry-email-error">Enter a valid email address.</p> }
+            </div>
+            @if (selection.value === 'project' || selection.value === 'collaboration') {
+              <div class="form-field"><label for="enquiry-related">Project (optional)</label>
+                <select id="enquiry-related" formControlName="related">
+                  <option value="">Select a project</option>
+                  @for (project of projects; track project.id) { <option [value]="project.id">{{ project.name }}</option> }
+                </select>
+              </div>
+            } @else if (selection.value === 'publication' && publications.length) {
+              <div class="form-field"><label for="enquiry-related">Publication (optional)</label>
+                <select id="enquiry-related" formControlName="related">
+                  <option value="">Select a publication</option>
+                  @for (publication of publications; track publication.id) { <option [value]="publication.id">{{ publication.title }}</option> }
+                </select>
+              </div>
+            } @else if (selection.value === 'callback') {
+              <div class="form-field"><label for="enquiry-phone">Phone</label>
+                <input id="enquiry-phone" type="tel" formControlName="phone" required maxlength="40" autocomplete="tel"
+                  [attr.aria-invalid]="form.controls.phone.touched && form.controls.phone.invalid"
+                  [attr.aria-describedby]="form.controls.phone.touched && form.controls.phone.invalid ? 'enquiry-phone-error' : null"/>
+                @if (form.controls.phone.touched && form.controls.phone.invalid) { <p class="field-error" id="enquiry-phone-error">Enter a phone number.</p> }
+              </div>
+              <div class="form-field"><label for="enquiry-time">Best time to call</label>
+                <input id="enquiry-time" formControlName="bestTime" required maxlength="160"
+                  [attr.aria-invalid]="form.controls.bestTime.touched && form.controls.bestTime.invalid"
+                  [attr.aria-describedby]="form.controls.bestTime.touched && form.controls.bestTime.invalid ? 'enquiry-time-error' : null" />
+                @if (form.controls.bestTime.touched && form.controls.bestTime.invalid) { <p class="field-error" id="enquiry-time-error">Enter a preferred time.</p> }
+              </div>
+            }
+            <div class="form-field">
+              <label for="enquiry-message">Message</label>
+              <textarea id="enquiry-message" formControlName="message" rows="6" required maxlength="2000"
+                [attr.aria-invalid]="form.controls.message.touched && form.controls.message.invalid"
+                [attr.aria-describedby]="form.controls.message.touched && form.controls.message.invalid ? 'enquiry-message-error' : null"></textarea>
+              @if (form.controls.message.touched && form.controls.message.invalid) { <p class="field-error" id="enquiry-message-error">Enter a message up to 2,000 characters.</p> }
+            </div>
+            <div class="consent">
+              <label><input type="checkbox" formControlName="consent" required
+                [attr.aria-describedby]="form.controls.consent.touched && form.controls.consent.invalid ? 'enquiry-consent-error' : null" />
+                I agree that XpSys may use these details to respond.</label>
+              <a routerLink="/legal/privacy">Read the privacy notice</a>
+              @if (form.controls.consent.touched && form.controls.consent.invalid) { <p class="field-error" id="enquiry-consent-error">Confirm consent to continue.</p> }
+            </div>
+            @if (!submitted()) {
+              <xpsys-button type="submit" [pending]="pending()">{{ selection.value === 'callback' ? 'Continue with callback' : 'Prepare WhatsApp message' }}</xpsys-button>
+            }
+          </fieldset>
+        </form>
       }
-    </form>
+      @if (failure()) { <xpsys-alert tone="danger" title="Enquiry needs attention" [urgent]="true">{{ failure() }}</xpsys-alert> }
+      @if (submitted()) { <xpsys-alert tone="success" title="Callback requested">Your request was received.</xpsys-alert> }
+      @if (draft()) {
+        <div class="prose draft" role="status">
+          <p>Your draft is ready. Open WhatsApp to review and send it.</p>
+          <a class="action-link action-link--primary" [href]="draft()">Open WhatsApp</a>
+        </div>
+      }
+    </div>
   </div>
 </section>

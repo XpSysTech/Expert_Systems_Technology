@@ -8,6 +8,7 @@ const frontendDirectory = join(repositoryRoot, 'frontend');
 const requiredBuildDependencies = [
   join(frontendDirectory, 'node_modules', '@angular', 'cli', 'bin', 'ng.js'),
   join(frontendDirectory, 'node_modules', 'sass', 'package.json'),
+  join(frontendDirectory, 'node_modules', 'ui-angular', 'package.json'),
 ];
 const npmCli = process.env['npm_execpath'];
 

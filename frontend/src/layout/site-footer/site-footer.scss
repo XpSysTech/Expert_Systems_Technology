@@ -1,3 +1,8 @@
-:host {
-  display: block;
-}
+.site-footer { padding-block: clamp(3rem, 7vw, 6rem) 2rem; background: var(--xpsys-color-surface); color: var(--xpsys-color-text); }
+.footer-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+.footer-grid p { color: var(--xpsys-color-text-muted); margin-block: 1rem; }
+.footer-brand { font-size: 1.375rem; font-weight: 600; text-decoration: none; }
+nav { display: grid; justify-items: start; align-content: start; gap: .5rem; }
+a { color: inherit; }
+.copyright { border-top: 1px solid var(--xpsys-color-border); margin: 2.5rem 0 0; padding-top: 1rem; color: var(--xpsys-color-text-muted); font: .8125rem var(--xpsys-font-code); }
+@media (min-width: 45rem) { .footer-grid { grid-template-columns: 2fr 1fr 1fr; } }

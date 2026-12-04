@@ -1,0 +1,4 @@
+.timeline { list-style: none; padding: 0 0 0 1.5rem; margin: 0; border-inline-start: 1px solid var(--xpsys-color-border-interactive); display: grid; gap: 1.75rem; }
+li { position: relative; display: grid; justify-items: start; gap: .45rem; }
+li::before { content: ''; position: absolute; inset: .55rem auto auto -1.775rem; width: .5rem; height: .5rem; background: var(--xpsys-color-action); border-radius: 50%; }
+p { max-width: 65ch; }

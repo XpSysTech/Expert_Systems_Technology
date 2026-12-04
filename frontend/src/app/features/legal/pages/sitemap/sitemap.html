@@ -1,10 +1,14 @@
-<main class="xpsys-container sitemap">
-  <p class="xpsys-kicker text-brand-red">EXPERT SYSTEMS TECHNOLOGY / SITEMAP</p>
-  <h1 class="xpsys-heading">Sitemap</h1>
-  <p class="xpsys-lead">Browse the main public pages for our products, managed web services, industry knowledge and company.</p>
-  <div class="sitemap__groups">
+<header class="site-width page-heading">
+  <p class="eyebrow">Expert Systems Technology</p>
+  <h1>Sitemap</h1>
+</header>
+<div class="section-rule section-pad">
+  <div class="site-width sitemap-groups">
     @for (group of groups; track group.title) {
-      <section><h2>{{ group.title }}</h2><ul>@for (link of group.links; track link.path) { <li><a [routerLink]="link.path">{{ link.label }} <span aria-hidden="true">→</span></a></li> }</ul></section>
+      <section>
+        <h2>{{ group.title }}</h2>
+        <ul>@for (link of group.links; track link.path) { <li><a class="text-link" [routerLink]="link.path">{{ link.label }}</a></li> }</ul>
+      </section>
     }
   </div>
-</main>
+</div>

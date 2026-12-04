@@ -4,12 +4,12 @@
 
 This directory contains an Angular 22 standalone application using SCSS, Vitest, and static output with an SSR entry point. Organize product work by feature under `src/app/features/`; shared, reusable UI belongs in `src/shared/components/` or the established shared area nearest its consumers, while application-wide services, interceptors, models, directives, and pipes belong under `src/app/core/`, `src/app/models/`, and `src/app/shared/`.
 
-Use `src/app/features/products/help-me/` as the feature-shape reference:
+Use `src/app/features/projects/` as the feature-shape reference:
 
 - Put route-level views in `pages/<page-name>/`.
 - Put feature-only reusable UI in `components/<component-name>/`.
 - Colocate `<name>.ts`, `<name>.html`, `<name>.scss`, and `<name>.spec.ts`.
-- Keep product-specific content and behavior inside the product feature; promote code to shared only after it has a genuine cross-feature use.
+- Keep feature-specific behavior within its feature. Put shared public content in `src/app/content/` and reuse the library’s public APIs.
 
 ## Angular conventions
 
@@ -70,6 +70,6 @@ For visual changes, inspect representative desktop and mobile layouts and check 
 
 ## Content and API changes
 
-- Keep product terminology consistent with existing Help Me and other product pages.
+- Use the canonical project names and content records.
 - Put shared API behavior in `src/app/core/services/` and interceptors; do not scatter base URLs, headers, or error mapping across components.
 - Update TypeScript models whenever backend request or response contracts change, and cover serialization assumptions in tests.

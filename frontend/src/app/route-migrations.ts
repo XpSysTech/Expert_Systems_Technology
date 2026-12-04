@@ -1,0 +1,16 @@
+export const legacyRedirects = {
+  'products': 'projects',
+  'products/help-me': 'projects/help-me-namibia',
+  'products/help-me/how-it-works': 'projects/help-me-namibia?tab=architecture',
+  'products/help-me/roadmap': 'projects/help-me-namibia?tab=roadmap',
+  'insights/articles': 'insights',
+  'insights/blog': 'insights',
+  'insights/research': 'insights',
+  'insights/reports': 'insights',
+  'company/about': 'company',
+  'company/how-we-work': 'company',
+  'company/principles': 'company',
+  'company/engineering-philosophy': 'company',
+  'company/partners/partner-with-us': 'contact',
+  'legal/cookies': 'legal/privacy',
+} as const;

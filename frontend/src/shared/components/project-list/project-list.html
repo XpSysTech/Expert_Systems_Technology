@@ -1,0 +1,23 @@
+<ul class="projects">
+  @for (project of projects(); track project.id) {
+    <li>
+      @if (media.get(project.featuredMediaId ?? ''); as artwork) {
+        <a class="project-visual" [routerLink]="projectPath(project)" [attr.aria-label]="project.name">
+          <img [ngSrc]="artwork.src" [width]="artwork.width" [height]="artwork.height" [alt]="artwork.alt" />
+        </a>
+      } @else {
+        <a class="project-visual diagram-preview" [routerLink]="projectPath(project)" [attr.aria-label]="project.name" data-xpsys-profile="technical" data-xpsys-mode="dark">
+          @for (step of project.architecture?.steps; track step.label) {
+            <span>{{ step.label }}</span>
+          }
+        </a>
+      }
+      <div class="project-information">
+        <div class="metadata"><span class="eyebrow">PRJ / {{ project.id }}</span><xpsys-badge variant="outline">{{ project.status }}</xpsys-badge></div>
+        <div><p class="meta">{{ project.classification }}</p><h3><a [routerLink]="projectPath(project)">{{ project.name }}</a></h3></div>
+        <p>{{ project.summary }}</p>
+        <ul class="tags meta" aria-label="Project topics">@for (tag of project.tags; track tag) { <li>{{ tag }}</li> }</ul>
+      </div>
+    </li>
+  }
+</ul>

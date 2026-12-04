@@ -1,0 +1,12 @@
+@let file = media();
+<figure>
+  <a [href]="file.src" [attr.aria-label]="'Open image: ' + file.alt">
+    <img [ngSrc]="file.src" [width]="file.width" [height]="file.height" [alt]="file.alt" />
+  </a>
+  <figcaption>
+    <span class="meta">{{ file.kind }} · {{ file.attribution }} @if (file.capturedAt) {
+      · <time [attr.datetime]="file.capturedAt">{{ file.capturedAt | publicDate }}</time>
+    }</span>
+    <p>{{ file.caption }}</p>
+  </figcaption>
+</figure>

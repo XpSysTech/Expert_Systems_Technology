@@ -1,80 +1,41 @@
-import { Component } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { SectionNav, SectionNavItem } from '../../../../../shared/components/section-nav/section-nav';
-
-interface InsightsSection {
-  readonly code: string;
-  readonly title: string;
-  readonly description: string;
-  readonly action: string;
-  readonly path: string;
-  readonly tone: 'charcoal' | 'red' | 'warm' | 'cool' | 'mist' | 'signal';
-}
+import { XpsysButtonComponent, XpsysEmptyComponent, XpsysInputComponent, XpsysNativeSelectComponent } from 'ui-angular';
+import { filterPublications, newestPublications } from '../../../../content/content-index';
+import { catalog } from '../../../../content/public-catalog';
+import { PublicationList } from '../../../../../shared/components/publication-list/publication-list';
 
 @Component({
-  imports: [RouterLink, SectionNav],
   selector: 'app-insights',
-  styleUrl: './insights.scss',
+  imports: [
+    XpsysButtonComponent, XpsysEmptyComponent, XpsysInputComponent, XpsysNativeSelectComponent,
+    PublicationList, RouterLink,
+  ],
   templateUrl: './insights.html',
+  styleUrl: './insights.scss',
 })
 export class Insights {
-  protected readonly navigation: readonly SectionNavItem[] = [
-    { label: 'Insights', path: '/insights', exact: true },
-    { label: 'Media Coverage', path: '/insights/news' },
-    { label: 'Press Releases', path: '/insights/news' },
-    { label: 'Blog', path: '/insights/articles' },
-    { label: 'Research', path: '/insights/research' },
-    { label: 'Reports', path: '/insights/reports' },
-  ];
+  protected readonly publications = catalog.publications;
+  protected readonly featured = newestPublications(this.publications.filter((item) => item.featured));
+  protected readonly search = signal('');
+  protected readonly type = signal('');
+  protected readonly projectId = signal('');
+  protected readonly topic = signal('');
+  protected readonly types = Array.from(new Set(this.publications.map((item) => item.type))).sort()
+    .map((value) => ({ value, label: value }));
+  protected readonly topics = Array.from(new Set(this.publications.flatMap((item) => item.tags))).sort()
+    .map((value) => ({ value, label: value }));
+  protected readonly projects = catalog.projects.filter((item) => this.publications.some((publication) => publication.projectIds.includes(item.id)))
+    .map((item) => ({ value: item.id, label: item.name }));
+  protected readonly isFiltered = computed(() => Boolean(this.search().trim() || this.type() || this.projectId() || this.topic()));
+  protected readonly matching = computed(() => filterPublications(this.publications, {
+    search: this.search(), type: this.type(), projectId: this.projectId(), topic: this.topic(),
+  }));
 
-  protected readonly sections: readonly InsightsSection[] = [
-    {
-      code: '01 / COVERAGE',
-      title: 'Media Coverage',
-      description: 'Selected coverage and external perspectives on our work, products and operating model.',
-      action: 'Read the latest',
-      path: '/insights/news',
-      tone: 'charcoal',
-    },
-    {
-      code: '02 / RELEASES',
-      title: 'Press Releases',
-      description: 'Official announcements about products, partnerships, milestones and company activity.',
-      action: 'Browse releases',
-      path: '/insights/news',
-      tone: 'cool',
-    },
-    {
-      code: '03 / EDITORIAL',
-      title: 'Blog',
-      description: 'Practical thinking on software, operational systems, data and intelligent workflows.',
-      action: 'Read the blog',
-      path: '/insights/articles',
-      tone: 'red',
-    },
-    {
-      code: '04 / RESEARCH',
-      title: 'Research',
-      description: 'Structured investigations into the questions that shape dependable operating systems.',
-      action: 'Explore research',
-      path: '/insights/research',
-      tone: 'warm',
-    },
-    {
-      code: '05 / EVIDENCE',
-      title: 'Reports',
-      description: 'Evidence-led findings and field observations prepared to support better decisions.',
-      action: 'View reports',
-      path: '/insights/reports',
-      tone: 'mist',
-    },
-    {
-      code: '06 / COMPANY',
-      title: 'Company News',
-      description: 'Updates from Expert Systems Technology and the teams building our products and services.',
-      action: 'See company news',
-      path: '/insights/news',
-      tone: 'signal',
-    },
-  ];
+  protected reset(): void {
+    this.search.set('');
+    this.type.set('');
+    this.projectId.set('');
+    this.topic.set('');
+  }
 }

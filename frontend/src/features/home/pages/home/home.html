@@ -1,273 +1,72 @@
-<section id="hero" class="border-b border-black/20">
-  <div class="xpsys-container grid min-h-[calc(92dvh-5rem)] content-between gap-12 py-10 md:py-14 lg:grid-cols-[1.45fr_0.75fr] lg:gap-12">
-    <div class="self-end">
-      <p class="xpsys-kicker text-brand-red">01 / EXPERT SYSTEMS TECHNOLOGY</p>
-      <h1 class="xpsys-display mt-7 max-w-[11ch]">We build and operate technology for real business operations.</h1>
-    </div>
-
-    <div class="flex flex-col justify-end gap-9 border-t border-black/20 pt-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-      <p class="max-w-[31rem] text-xl leading-snug md:text-2xl">
-        We currently provide Managed Web Services while developing owned software products around real workflows and operational data.
-      </p>
-      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
-        <a routerLink="/services" class="xpsys-button xpsys-button--red">
-          <span>Explore Services</span><span aria-hidden="true">→</span>
-        </a>
-        <a routerLink="/products" class="xpsys-button">
-          <span>Explore Products</span><span aria-hidden="true">→</span>
-        </a>
-      </div>
-    </div>
-
-    <div class="home-hero-signal relative min-h-60 overflow-hidden bg-brand-charcoal lg:col-span-2 lg:min-h-72" aria-hidden="true">
-      <p class="xpsys-kicker absolute bottom-5 left-5 text-white/60">BUILD / OPERATE / LEARN</p>
-      <p class="absolute right-5 top-4 font-mono text-[0.6875rem] text-white/50">YEAR 01 / NOW</p>
+<section class="site-width home-hero">
+  <div class="hero-content">
+    <p class="eyebrow">Expert Systems Technology / Namibia</p>
+    <h1>Understanding complexity.<br />Engineering <em>possibility.</em></h1>
+    <p class="intro">We explore, design and build software, systems and information technologies. Our projects turn practical challenges into working systems and engineering knowledge.</p>
+    <div class="button-row">
+      <a class="action-link action-link--primary" routerLink="/projects">Explore our work</a>
+      <a class="action-link" routerLink="/insights">Read our insights</a>
     </div>
   </div>
+  <app-system-flow [diagram]="cycle" data-xpsys-profile="technical" data-xpsys-mode="dark" />
 </section>
 
-<section id="operating-thesis" class="border-b border-black/20 py-[clamp(3.5rem,7vw,7rem)]" aria-labelledby="operating-thesis-title">
-  <div class="xpsys-container grid gap-12 lg:grid-cols-[0.58fr_1.42fr]">
-    <div>
-      <p class="xpsys-kicker">02 / OPERATING THESIS</p>
-      <h2 id="operating-thesis-title" class="mt-5 max-w-[12ch] text-3xl leading-tight tracking-[-0.04em] md:text-5xl">
-        Well-designed systems should make operations more structured, measurable and understandable.
-      </h2>
-    </div>
-    <ol class="grid border-t border-black/20 sm:grid-cols-2 lg:grid-cols-3" aria-label="The company operating thesis">
-      @for (step of operatingThesis; track step; let index = $index) {
-        <li class="flex min-h-40 flex-col justify-between border-b border-black/20 p-5 sm:border-r lg:min-h-48">
-          <span class="xpsys-kicker text-brand-red">0{{ index + 1 }}</span>
-          <p class="text-2xl tracking-[-0.035em]">{{ step }}</p>
-        </li>
-      }
-    </ol>
-  </div>
-</section>
-
-<section id="managed-web-services" class="bg-brand-mist py-[clamp(3.5rem,7vw,7rem)]" aria-labelledby="managed-web-title">
-  <div class="xpsys-container">
-    <div class="grid gap-8 border-b border-black/25 pb-8 lg:grid-cols-[0.65fr_1.35fr]">
-      <div>
-        <p class="xpsys-kicker text-brand-red">03 / AVAILABLE NOW</p>
-        <p class="xpsys-kicker mt-4">Limited availability</p>
+@if (projects.length) {
+  <section class="section-rule section-pad" aria-labelledby="home-projects">
+    <div class="site-width">
+      <div class="section-title">
+        <p class="eyebrow">Projects / Current work</p>
+        <h2 id="home-projects">What we’re building</h2>
       </div>
-      <div class="grid gap-7 md:grid-cols-[1fr_0.8fr]">
-        <h2 id="managed-web-title" class="xpsys-heading max-w-[10ch]">Managed Web Services.</h2>
-        <div>
-          <p class="leading-relaxed text-black/75">
-            We develop, host, secure, monitor, maintain and operate websites and web-based systems under recurring managed-service agreements.
-          </p>
-          <a routerLink="/services/managed-web-services" class="xpsys-button mt-7">
-            Explore <span aria-hidden="true">→</span>
-          </a>
-        </div>
-      </div>
+      <app-project-list [projects]="projects" />
     </div>
+  </section>
+}
 
-    <div class="grid border-l border-black/20 md:grid-cols-3">
-      @for (service of managedWebClasses; track service.code; let index = $index) {
-        <article class="flex min-h-[35rem] flex-col border-b border-r border-black/20 bg-white">
-          <div class="managed-classification flex min-h-32 items-end justify-between border-b border-black/20 p-5">
-            <p class="xpsys-kicker text-brand-red">{{ service.code }}</p>
-            <span class="text-6xl font-light">0{{ index + 1 }}</span>
-          </div>
-          <div class="flex flex-1 flex-col p-6">
-            <h3 class="text-3xl leading-none tracking-[-0.04em] md:text-4xl">{{ service.title }}</h3>
-            <p class="mt-6 leading-relaxed text-black/70">{{ service.summary }}</p>
-            <p class="mt-8 border-y border-black/20 py-4 font-sans text-lg">{{ service.commercialModel }}</p>
-            <ul class="mt-6 grid gap-2 text-sm leading-relaxed text-black/70">
-              @for (responsibility of service.responsibilities; track responsibility) {
-                <li class="flex gap-3"><span class="text-brand-red" aria-hidden="true">→</span>{{ responsibility }}</li>
-              }
-            </ul>
-            <div class="mt-auto grid gap-3 pt-9">
-              <a routerLink="/services/managed-web-services" class="xpsys-button" [attr.aria-label]="'Explore ' + service.title">
-                Explore <span aria-hidden="true">→</span>
-              </a>
-              <a [routerLink]="service.primaryAction.path" class="xpsys-button xpsys-button--red">
-                {{ service.primaryAction.label }} <span aria-hidden="true">→</span>
-              </a>
-            </div>
-          </div>
-        </article>
+@if (publications.length) {
+  <section class="section-rule section-pad" aria-labelledby="home-insights">
+    <div class="site-width">
+      <div class="section-title"><p class="eyebrow">Insights / Selected work</p><h2 id="home-insights">Engineering insights</h2></div>
+      <app-publication-list [publications]="publications" />
+    </div>
+  </section>
+}
+
+@if (measurements.length) {
+  <section class="section-rule section-pad" aria-labelledby="home-data">
+    <div class="site-width">
+      <div class="section-title"><p class="eyebrow">Information / Data &amp; analysis</p><h2 id="home-data">Project measurements</h2></div>
+      @for (measurement of measurements; track measurement.dataset.id) {
+        <app-dataset-figure [dataset]="measurement.dataset" />
+        <p class="measurement-link"><a class="text-link" [routerLink]="projectPath(measurement.project)" [queryParams]="{ tab: 'statistics' }">
+          View statistics for {{ measurement.project.name }}
+        </a></p>
       }
     </div>
+  </section>
+}
 
-    <div class="mt-10 border-t border-black/25 pt-6">
-      <p class="xpsys-kicker">How managed web works</p>
-      <ol class="mt-5 grid sm:grid-cols-2 lg:grid-cols-6">
-        @for (step of managedWebProcess; track step; let index = $index) {
-          <li class="flex min-h-24 items-end border-b border-black/20 py-4 pr-4 font-sans text-sm lg:border-r">
-            <span class="mr-3 font-mono text-xs text-brand-red">0{{ index + 1 }}</span>{{ step }}
-          </li>
+@if (updates.length) {
+  <section class="section-rule section-pad" aria-labelledby="home-developments">
+    <div class="site-width">
+      <div class="section-title"><h2 id="home-developments">Recent developments</h2></div>
+      <ul class="updates">
+        @for (item of updates; track item.title) {
+          <li><time class="meta" [attr.datetime]="item.date">{{ item.date | publicDate }}</time> <a class="text-link"
+            [routerLink]="item.url" [queryParams]="'tab' in item ? { tab: item.tab } : null">{{ item.title }}</a></li>
         }
-      </ol>
+      </ul>
     </div>
-  </div>
-</section>
+  </section>
+}
 
-<section id="products-in-development" class="py-[clamp(3.5rem,7vw,7rem)]" aria-labelledby="products-title">
-  <div class="xpsys-container">
-    <div class="grid gap-8 border-t border-black/25 pt-7 lg:grid-cols-[0.65fr_1.35fr]">
-      <p class="xpsys-kicker text-brand-red">04 / PRODUCTS IN DEVELOPMENT</p>
-      <div class="grid gap-7 md:grid-cols-[1fr_0.8fr]">
-        <h2 id="products-title" class="xpsys-heading max-w-[10ch]">Built for the operation.</h2>
-        <p class="leading-relaxed text-black/70">
-          Clinic OS and Help Me are under active development. They are not yet sold as available products; early access is for updates and future participation opportunities.
-        </p>
-      </div>
-    </div>
-
-    <div class="mt-12 grid border-l border-black/20 md:grid-cols-2">
-      @for (product of products; track product.path; let index = $index) {
-        <article class="border-b border-r border-black/20">
-          <div
-            class="product-development-panel relative min-h-52 overflow-hidden"
-            [class.product-development-panel--dark]="index === 0"
-            [class.product-development-panel--artwork]="product.artwork"
-            aria-hidden="true"
-          >
-            @if (product.artwork) {
-              <img [src]="product.artwork" alt="" class="product-development-panel__artwork" />
-            }
-            <span class="absolute bottom-5 right-6 text-7xl font-light">0{{ index + 1 }}</span>
-          </div>
-          <div class="p-6 lg:p-8">
-            <div class="flex flex-wrap items-center justify-between gap-4">
-              <p class="xpsys-kicker text-brand-red">{{ product.code }}</p>
-              <p class="xpsys-kicker border border-black/30 px-3 py-2">In Development</p>
-            </div>
-            <h3 class="mt-6 text-4xl tracking-[-0.045em] md:text-5xl">{{ product.title }}</h3>
-            <p class="mt-6 min-h-24 max-w-xl leading-relaxed text-black/70">{{ product.summary }}</p>
-            <div class="mt-8 grid gap-3 sm:grid-cols-2">
-              <a [routerLink]="product.path" class="xpsys-button">Explore <span aria-hidden="true">→</span></a>
-              <a routerLink="/contact" class="xpsys-button xpsys-button--red">Join Early Access <span aria-hidden="true">→</span></a>
-            </div>
-          </div>
-        </article>
-      }
-    </div>
-  </div>
-</section>
-
-<section id="industry-knowledge" class="bg-brand-charcoal text-white" aria-labelledby="industry-title">
-  <div class="xpsys-container grid lg:grid-cols-[0.72fr_1.28fr]">
-    <div class="py-[clamp(3.5rem,7vw,7rem)] lg:border-r lg:border-white/20 lg:pr-10">
-      <p class="xpsys-kicker text-white/55">05 / INDUSTRY KNOWLEDGE</p>
-      <h2 id="industry-title" class="mt-7 text-5xl leading-[0.95] tracking-[-0.05em] md:text-7xl">Healthcare first.</h2>
-      <p class="mt-8 max-w-lg leading-relaxed text-white/70">
-        Healthcare is our Year One industry knowledge hub, bringing together perspective, showcase work, case studies, research and related product thinking.
-      </p>
-      <a routerLink="/industries/healthcare" class="xpsys-button mt-10 border-white text-white hover:bg-white hover:text-[#252626]">
-        Explore Healthcare <span aria-hidden="true">→</span>
-      </a>
-    </div>
-    <div class="grid border-t border-white/20 sm:grid-cols-2 lg:border-t-0 lg:py-[clamp(3.5rem,7vw,7rem)] lg:pl-10">
-      @for (item of healthcareKnowledge; track item; let index = $index) {
-        <div class="flex min-h-44 flex-col justify-between border-b border-r border-white/20 p-5">
-          <p class="xpsys-kicker text-white/45">HEALTHCARE / 0{{ index + 1 }}</p>
-          <h3 class="max-w-[14ch] text-2xl tracking-[-0.035em]">{{ item }}</h3>
-        </div>
-      }
-    </div>
-  </div>
-</section>
-
-<section id="insights" class="bg-[#f8f7f4] py-[clamp(3.5rem,7vw,7rem)]" aria-labelledby="insights-title">
-  <div class="xpsys-container">
-    <div class="grid gap-8 lg:grid-cols-[0.65fr_1.35fr]">
-      <div>
-        <p class="xpsys-kicker text-brand-red">06 / INSIGHTS</p>
-        <h2 id="insights-title" class="xpsys-heading mt-6 max-w-[9ch]">What we learn, we share.</h2>
-      </div>
-      <p class="max-w-2xl self-end leading-relaxed text-black/70">
-        We are preparing practical guidance and lessons from our work to help organisations make clearer decisions about websites, software, data and operations. Insights will be published as the evidence and ideas are ready.
-      </p>
-    </div>
-
-    <div class="mt-12 grid border-l border-t border-black/20 md:grid-cols-3">
-      @for (insight of insights; track insight.title) {
-        <article class="flex min-h-[25rem] flex-col border-b border-r border-black/20 p-6 lg:p-8">
-          <p class="xpsys-kicker text-brand-red">{{ insight.type }}</p>
-          <h3 class="mt-10 text-2xl leading-tight tracking-[-0.035em] md:text-3xl">{{ insight.title }}</h3>
-          <p class="mt-6 leading-relaxed text-black/65">{{ insight.summary }}</p>
-          <a [routerLink]="insight.path" class="mt-auto flex border-t border-black/20 pt-4 font-sans text-sm no-underline" [attr.aria-label]="insight.action + ': ' + insight.title">
-            {{ insight.action }} <span class="ml-auto" aria-hidden="true">→</span>
-          </a>
-        </article>
-      }
-    </div>
-  </div>
-</section>
-
-<section id="partner-voices" class="partner-voices" aria-labelledby="partner-voices-title">
-  <div class="xpsys-container">
-    <div class="partner-voices__header">
-      <div>
-        <p class="xpsys-kicker text-brand-red">07 / PARTNER VOICES</p>
-        <h2 id="partner-voices-title" class="xpsys-heading partner-voices__title">What our partners say about working with us.</h2>
-      </div>
-      <p class="partner-voices__intro">
-        This space is ready for verified perspectives from organisations and specialists who work alongside XpSys. Partner stories will be published once approved.
-      </p>
-    </div>
-
-    <div class="partner-carousel" aria-roledescription="carousel" aria-label="Partner stories">
-      <div class="partner-carousel__toolbar">
-        <p class="xpsys-kicker" aria-live="polite">
-          {{ (activePartnerVoice() + 1).toString().padStart(2, '0') }} / {{ partnerVoices.length.toString().padStart(2, '0') }}
-        </p>
-        <div class="partner-carousel__controls">
-          <button type="button" class="partner-carousel__control" aria-label="Previous partner story" (click)="showPreviousPartnerVoice()">
-            <span aria-hidden="true">←</span>
-          </button>
-          <button type="button" class="partner-carousel__control" aria-label="Next partner story" (click)="showNextPartnerVoice()">
-            <span aria-hidden="true">→</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="partner-carousel__viewport">
-        <div class="partner-carousel__track">
-          @for (voice of visiblePartnerVoices(); track voice.id) {
-            <article class="partner-voice-card" data-partner-card>
-              <div>
-                <p class="xpsys-kicker text-brand-red">Partner story placeholder</p>
-                <p class="partner-voice-card__organisation">{{ voice.organisation }}</p>
-              </div>
-
-              @if (voice.image) {
-                <img class="partner-voice-card__portrait" [src]="voice.image" [alt]="voice.person" />
-              } @else {
-                <div class="partner-voice-card__portrait-placeholder" aria-hidden="true">
-                  <span>Portrait</span>
-                </div>
-              }
-
-              <blockquote class="partner-voice-card__quote">{{ voice.quote }}</blockquote>
-              <footer class="partner-voice-card__person">
-                <strong>{{ voice.person }}</strong>
-                <span>{{ voice.role }}</span>
-              </footer>
-            </article>
-          }
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="start-here" class="bg-brand-mist py-[clamp(3.5rem,7vw,7rem)]" aria-labelledby="start-here-title">
-  <div class="xpsys-container">
-    <p class="xpsys-kicker text-brand-red">08 / START HERE</p>
-    <div class="mt-7 grid gap-10 lg:grid-cols-[1.15fr_0.85fr]">
-      <h2 id="start-here-title" class="xpsys-heading max-w-[12ch]">Tell us what needs to work better.</h2>
-      <div class="grid content-end gap-3">
-        <a routerLink="/contact" class="xpsys-button xpsys-button--red">Scope My Website <span aria-hidden="true">→</span></a>
-        <a routerLink="/contact" class="xpsys-button">Not Sure? Help Me Choose <span aria-hidden="true">→</span></a>
-        <a routerLink="/contact" class="xpsys-button">Join Product Early Access <span aria-hidden="true">→</span></a>
-      </div>
+<section class="section-rule section-pad" aria-labelledby="home-company">
+  <div class="site-width company-preview">
+    <p class="eyebrow">Company / Purpose</p>
+    <div class="prose">
+      <h2 id="home-company">{{ purpose.title }}</h2>
+      <p class="intro">{{ purpose.summary }}</p>
+      <a class="text-link" routerLink="/company">About Expert Systems Technology</a>
     </div>
   </div>
 </section>

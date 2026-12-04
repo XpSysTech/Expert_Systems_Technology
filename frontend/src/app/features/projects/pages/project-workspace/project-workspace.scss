@@ -1,0 +1,13 @@
+.workspace { padding-block: 1.5rem clamp(3rem, 7vw, 6rem); }
+.project-heading { display: grid; align-items: center; gap: clamp(2rem, 5vw, 4.5rem); padding-block: clamp(2rem, 6vw, 5rem); }
+.project-lead { display: grid; justify-items: start; gap: 1rem; }
+.project-meta { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; }
+.featured-media { display: grid; place-items: center; border: 1px solid var(--xpsys-color-border); }
+.featured-media img { inline-size: 100%; }
+xpsys-tabs { display: block; min-width: 0; }
+.tab-content { display: grid; gap: 1.5rem; padding-block: clamp(1.5rem, 5vw, 3.5rem); }
+.tab-heading { margin-bottom: .5rem; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr)); gap: 1rem; }
+@media (min-width: 59rem) {
+  .project-heading { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+}

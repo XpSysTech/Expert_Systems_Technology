@@ -1,0 +1,10 @@
+:host { display: block; }
+.dataset, figcaption { display: grid; gap: .75rem; }
+.dataset { padding: clamp(1rem, 3vw, 2rem); border: 1px solid var(--xpsys-color-border); }
+dl { display: grid; gap: .5rem; margin: .5rem 0 0; }
+dl div { display: grid; grid-template-columns: minmax(6rem, 1fr) 4fr; gap: .65rem; }
+dt { font-weight: 550; }
+dd { margin: 0; color: var(--xpsys-color-text-muted); }
+td { background: color-mix(in srgb, var(--xpsys-palette-blue-200) var(--cell-intensity), var(--xpsys-color-surface)); }
+
+@media (max-width: 36rem) { dl div { grid-template-columns: 1fr; gap: .1rem; } }

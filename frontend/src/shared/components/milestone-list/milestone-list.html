@@ -1,0 +1,22 @@
+<ol class="timeline">
+  @for (item of entries(); track item.id) {
+    <li>
+      <xpsys-badge [variant]="item.status === 'Current' ? 'default' : 'outline'">{{ item.status }}</xpsys-badge>
+      <h3>{{ item.title }}</h3>
+      <p>{{ item.description }}</p>
+      @if (item.completedAt) {
+        <p class="meta">Completed <time [attr.datetime]="item.completedAt">{{ item.completedAt | publicDate }}</time></p>
+      } @else if (item.targetDate) {
+        <p class="meta">Target <time [attr.datetime]="item.targetDate">{{ item.targetDate | publicDate }}</time></p>
+      }
+      @if (item.dependencies.length) {
+        <p class="meta">Builds on @for (dependency of item.dependencies; track dependency.id; let last = $last) {
+          {{ dependency.title }}{{ last ? '' : ',' }}
+        }</p>
+      }
+      @for (publication of item.publications; track publication.id) {
+        <a class="text-link" [routerLink]="publicationPath(publication)">{{ publication.title }}</a>
+      }
+    </li>
+  }
+</ol>

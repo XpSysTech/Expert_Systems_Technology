@@ -1,118 +1,90 @@
-import { routes } from './app.routes';
+import { provideHttpClient } from '@angular/common/http';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter, Router } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
+import { publicNavigation, routes } from './app.routes';
+import { catalog } from './content/public-catalog';
+import type { Publication } from './content/content-models';
 
-describe('application routes', () => {
-  const hasRoute = (path: string): boolean => routes.some((route) => route.path === path);
+const example: Publication = {
+  id: 'publication-test',
+  slug: 'publication-test',
+  title: 'Testing publication rendering',
+  type: 'Engineering Note',
+  author: 'Example author',
+  abstract: 'A fixture for publication routing.',
+  publishedAt: '2026-01-07',
+  projectIds: ['HMN / 001'],
+  tags: ['Testing'],
+  sections: [{
+    id: 'method', title: 'Method', blocks: [
+      { kind: 'prose', paragraphs: ['A fixture body for the canonical article route.'] },
+      { kind: 'dataset', datasetId: 'xcl-package-contents' },
+      { kind: 'table', headers: ['Stage', 'Outcome'], rows: [['Build', 'HTML']] },
+    ],
+  }],
+};
 
-  it('provides Products and Services directories and retires the Offerings page', () => {
-    const retiredOfferingsRoute = routes.find((route) => route.path === 'offerings');
+describe('public website routes', () => {
+  beforeEach(() => TestBed.configureTestingModule({
+    providers: [
+      provideHttpClient(),
+      provideRouter([
+        {
+          path: 'insights/' + example.slug,
+          title: example.title,
+          data: { publication: example, description: example.abstract },
+          loadComponent: () => import('./features/insights/pages/publication/publication').then((module) => module.PublicationPage),
+        },
+        ...routes,
+      ]),
+    ],
+  }));
 
-    expect(hasRoute('products')).toBe(true);
-    expect(hasRoute('services')).toBe(true);
-    expect(retiredOfferingsRoute?.redirectTo).toBe('services');
-    expect(retiredOfferingsRoute?.loadComponent).toBeUndefined();
+  const publishedPaths = [
+    ...publicNavigation.map((item) => item.url),
+    ...catalog.projects.map((item) => '/projects/' + item.slug),
+  ];
+
+  it.each(publishedPaths)('gives %s a single heading and route-specific metadata', async (path) => {
+    const harness = await RouterTestingHarness.create(path);
+    expect(harness.routeNativeElement?.querySelectorAll('h1')).toHaveLength(1);
+    const route = routes.find((item) => item.path === path.slice(1));
+    expect(typeof route?.title).toBe('string');
+    expect(String(route?.data?.['description']).length).toBeGreaterThan(30);
   });
 
-  it('publishes Managed Web Services and redirects currently unavailable service routes', () => {
-    expect(hasRoute('services/managed-web-services')).toBe(true);
-    expect(hasRoute('services/managed-business-services')).toBe(true);
-    expect(hasRoute('services/software-engineering')).toBe(true);
-    expect(routes.find((route) => route.path === 'services/managed-business-services')?.redirectTo)
-      .toBe('services/managed-web-services');
-    expect(routes.find((route) => route.path === 'services/software-engineering')?.redirectTo)
-      .toBe('services/managed-web-services');
+  it('shows an empty state and omits filters when there are no public insights', async () => {
+    const harness = await RouterTestingHarness.create('/insights');
+    expect(harness.routeNativeElement?.textContent).toContain('No publications yet');
+    expect(harness.routeNativeElement?.querySelector('[role="search"]')).toBeNull();
   });
 
-  it('provides all Managed Web Services classifications with unique SEO metadata', () => {
-    const paths = [
-      'services/managed-web-services',
-      'services/managed-web-services/managed-website',
-      'services/managed-web-services/managed-web-platform',
-      'services/managed-web-services/managed-application',
-    ];
-    const managedRoutes = paths.map((path) => routes.find((route) => route.path === path));
-
-    expect(managedRoutes.every((route) => typeof route?.title === 'string')).toBe(true);
-    expect(managedRoutes.every((route) => typeof route?.data?.['description'] === 'string')).toBe(true);
-    expect(new Set(managedRoutes.map((route) => route?.title)).size).toBe(paths.length);
-    expect(new Set(managedRoutes.map((route) => route?.data?.['description'])).size).toBe(paths.length);
+  it('can render a canonical publication with structured blocks and related project links', async () => {
+    const harness = await RouterTestingHarness.create('/insights/publication-test');
+    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain(example.title);
+    expect(harness.routeNativeElement?.querySelector('xpsys-chart')).toBeTruthy();
+    expect(harness.routeNativeElement?.querySelector('xpsys-table table')?.textContent).toContain('HTML');
+    expect(harness.routeNativeElement?.querySelector('a[href="/projects/help-me-namibia"]')).toBeTruthy();
   });
 
-  it('provides documentation and community routes within product and service micro-sites', () => {
-    expect(hasRoute('products/clinic-os/documentation')).toBe(true);
-    expect(hasRoute('products/help-me/community')).toBe(true);
-    expect(hasRoute('services/managed-web-services/documentation')).toBe(true);
-    expect(hasRoute('services/managed-web-services/community')).toBe(true);
+  it('deep-links project tabs and falls back for unknown or unpublished tab IDs', async () => {
+    const harness = await RouterTestingHarness.create('/projects/help-me-namibia?tab=architecture');
+    const selected = () => harness.routeNativeElement?.querySelector('[role="tab"][aria-selected="true"]')?.textContent?.trim();
+    expect(selected()).toBe('Architecture');
+    await harness.navigateByUrl('/projects/help-me-namibia?tab=statistics');
+    expect(selected()).toBe('Overview');
+    await harness.navigateByUrl('/projects/xpsys-component-library?tab=statistics');
+    expect(selected()).toBe('Statistics');
   });
 
-  it('provides completed legal and sitemap routes', () => {
-    expect(hasRoute('legal/privacy')).toBe(true);
-    expect(hasRoute('legal/terms')).toBe(true);
-    expect(hasRoute('legal/accessibility')).toBe(true);
-    expect(hasRoute('sitemap')).toBe(true);
-  });
+  it('migrates Help Me by topic and resolves removed and unknown routes to the not-found page', async () => {
+    const harness = await RouterTestingHarness.create('/products/help-me/roadmap');
+    expect(TestBed.inject(Router).url).toBe('/projects/help-me-namibia?tab=roadmap');
 
-  it('provides dedicated company detail pages with their own public routes', () => {
-    [
-      'company/how-we-work', 'company/security', 'company/careers', 'company/partners', 'company/partners/partnership-models', 'company/partners/partner-with-us',
-    ].forEach((path) => {
-      const route = routes.find((candidate) => candidate.path === path);
-      expect(route?.loadComponent).toBeDefined();
-      expect(typeof route?.data?.['description']).toBe('string');
-    });
-  });
-
-  it('publishes the About XpSys page with its own SEO description', () => {
-    ['company', 'company/about'].forEach((path) => {
-      const route = routes.find((candidate) => candidate.path === path);
-
-      expect(typeof route?.title).toBe('string');
-      expect(typeof route?.data?.['description']).toBe('string');
-    });
-  });
-
-  it('includes client-information confidentiality in How We Work', () => {
-    const route = routes.find((candidate) => candidate.path === 'company/how-we-work');
-    const page = route?.data?.['companyPage'] as { items?: readonly { title: string; description: string }[] } | undefined;
-    const confidentiality = page?.items?.find((item) => item.title === 'Request only what the work needs.');
-
-    expect(confidentiality?.description).toContain('Access stays with the responsible team');
-    expect(confidentiality?.description).toContain('non-public information is not shared without authorisation');
-  });
-
-  it('redirects legacy principles and engineering philosophy pages to How We Work', () => {
-    ['company/principles', 'company/engineering-philosophy'].forEach((path) => {
-      expect(routes.find((route) => route.path === path)?.redirectTo).toBe('company/how-we-work');
-    });
-  });
-
-  it('publishes the careers landing page and four SEO-described subpages', () => {
-    const paths = [
-      'company/careers',
-      'company/careers/open-positions',
-      'company/careers/getting-hired',
-      'company/careers/students-and-early-talent',
-      'company/careers/life-at-expert-systems-technology',
-    ];
-    const careerRoutes = paths.map((path) => routes.find((route) => route.path === path));
-
-    expect(careerRoutes.every((route) => route?.loadComponent)).toBe(true);
-    expect(careerRoutes.every((route) => typeof route?.title === 'string')).toBe(true);
-    expect(careerRoutes.every((route) => typeof route?.data?.['description'] === 'string')).toBe(true);
-    expect(new Set(careerRoutes.map((route) => route?.title)).size).toBe(paths.length);
-  });
-
-  it('publishes the requested product microsite sections', () => {
-    [
-      'products/clinic-os/tour', 'products/clinic-os/compliance', 'products/clinic-os/roadmap',
-      'products/clinic-os/early-access', 'products/help-me/tour', 'products/help-me/for-customers',
-      'products/help-me/for-providers', 'products/help-me/trust-safety',
-      'products/help-me/marketplace-operations', 'products/help-me/transparency',
-      'products/help-me/roadmap', 'products/help-me/early-access',
-    ].forEach((path) => expect(hasRoute(path)).toBe(true));
-  });
-
-  it('publishes Healthcare, Mining, Services and Waste Management industry routes', () => {
-    ['industries/healthcare', 'industries/mining', 'industries/services', 'industries/waste-management']
-      .forEach((path) => expect(hasRoute(path)).toBe(true));
+    for (const path of ['/projects/missing', '/insights/missing', '/services/managed-web-services', '/products/pharmacy-os']) {
+      await harness.navigateByUrl(path);
+      expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toBe('Page not found');
+    }
   });
 });

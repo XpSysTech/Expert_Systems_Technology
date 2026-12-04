@@ -1,44 +1,53 @@
-<app-section-nav brand="Insights" brandPath="/insights" [items]="navigation" label="Insights sections" />
-
-<article>
-  <header class="border-b border-black/25">
-    <div class="xpsys-container grid min-h-[30rem] content-between gap-12 py-12 md:py-16 lg:grid-cols-[1.25fr_0.75fr] lg:items-end">
-      <div>
-        <p class="xpsys-kicker text-brand-red">Expert Systems Technology / Insights</p>
-        <h1 class="xpsys-display mt-12">Insights</h1>
-      </div>
-      <p class="xpsys-lead max-w-xl pb-2">
-        News, research and practical perspectives on software, operations and intelligence.
-      </p>
-    </div>
-  </header>
-
-  <section class="xpsys-section">
-    <div class="xpsys-container">
-      <div class="grid border-t border-black/25 md:grid-cols-2">
-        @for (section of sections; track section.title) {
-          <a
-            [routerLink]="section.path"
-            class="insights-card group border-b border-black/25 py-7 no-underline md:px-6 md:even:border-l lg:py-10"
-          >
-            <div
-              class="insights-visual relative min-h-64 overflow-hidden"
-              [attr.data-tone]="section.tone"
-              role="img"
-              [attr.aria-label]="'Editorial image placeholder for ' + section.title"
-            >
-              <span class="insights-visual__index xpsys-kicker">{{ section.code }}</span>
-              <span class="insights-visual__line" aria-hidden="true"></span>
-              <span class="insights-visual__mark" aria-hidden="true">EST</span>
+<header class="site-width page-heading">
+  <p class="eyebrow">Research and engineering</p>
+  <h1>Insights</h1>
+  <p class="intro">Technical notes, system designs and research from the work we do.</p>
+</header>
+<section class="section-rule section-pad" aria-label="Publication library">
+  <div class="site-width library">
+    @if (publications.length) {
+      @if (featured.length && !isFiltered()) {
+        <section aria-labelledby="featured-publications">
+          <div class="section-title"><h2 id="featured-publications">Featured publications</h2></div>
+          <app-publication-list [publications]="featured" />
+        </section>
+      }
+      <section aria-labelledby="all-publications">
+        <div class="section-title"><h2 id="all-publications">All publications</h2></div>
+        <div class="filters" role="search" aria-label="Find publications">
+          <div class="form-field">
+            <label for="publication-search">Search</label>
+            <xpsys-input controlId="publication-search" type="search" [(value)]="search" />
+          </div>
+          @if (types.length) {
+            <div class="form-field"><label for="publication-type">Type</label>
+              <xpsys-native-select controlId="publication-type" placeholder="All types" [options]="types" [(value)]="type" />
             </div>
-            <h2 class="insights-card__title text-3xl tracking-[-0.04em] md:text-4xl">{{ section.title }}</h2>
-            <p class="insights-card__description max-w-2xl leading-relaxed text-black/65">{{ section.description }}</p>
-            <span class="insights-card__action flex items-center justify-between border-b border-black/30 pb-3 font-sans text-sm">
-              {{ section.action }} <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
-            </span>
-          </a>
+          }
+          @if (projects.length) {
+            <div class="form-field"><label for="publication-project">Project</label>
+              <xpsys-native-select controlId="publication-project" placeholder="All projects" [options]="projects" [(value)]="projectId" />
+            </div>
+          }
+          @if (topics.length) {
+            <div class="form-field"><label for="publication-topic">Topic</label>
+              <xpsys-native-select controlId="publication-topic" placeholder="All topics" [options]="topics" [(value)]="topic" />
+            </div>
+          }
+        </div>
+        <p class="meta results" role="status">{{ matching().length }} {{ matching().length === 1 ? 'publication' : 'publications' }}</p>
+        @if (matching().length) {
+          <app-publication-list [publications]="matching()" />
+        } @else {
+          <xpsys-empty title="No matching publications" description="Try a different search or clear the filters.">
+            <xpsys-button variant="outline" (click)="reset()">Clear filters</xpsys-button>
+          </xpsys-empty>
         }
-      </div>
-    </div>
-  </section>
-</article>
+      </section>
+    } @else {
+      <xpsys-empty title="No publications yet" description="Project workspaces contain the architecture and development notes currently available.">
+        <a class="text-link" routerLink="/projects">Explore project workspaces</a>
+      </xpsys-empty>
+    }
+  </div>
+</section>

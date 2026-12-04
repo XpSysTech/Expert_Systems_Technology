@@ -1,0 +1,19 @@
+<figure class="flow">
+  <figcaption>
+    <strong>{{ diagram().title }}</strong>
+    <p>{{ diagram().summary }}</p>
+  </figcaption>
+  <ol class="nodes">
+    @for (step of diagram().steps; track step.label; let index = $index) {
+      <li>
+        <button type="button" [attr.aria-pressed]="selected() === index" (click)="selected.set(index)">
+          <span class="node-dot" aria-hidden="true"></span>
+          {{ step.label }}
+        </button>
+      </li>
+    }
+  </ol>
+  @if (diagram().steps[selected()]; as active) {
+    <p class="active-detail" aria-live="polite"><strong>{{ active.label }}</strong> {{ active.detail }}</p>
+  }
+</figure>

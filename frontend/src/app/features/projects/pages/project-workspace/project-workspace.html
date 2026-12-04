@@ -1,0 +1,59 @@
+<div class="site-width workspace">
+  <xpsys-breadcrumb [items]="breadcrumbs" />
+  <header class="project-heading">
+    <div class="project-lead">
+      <p class="eyebrow">PRJ / {{ project.id }}</p>
+      <h1>{{ project.name }}</h1>
+      <p class="intro">{{ project.summary }}</p>
+      <div class="project-meta">
+        <xpsys-badge variant="outline">{{ project.status }}</xpsys-badge>
+        <span class="meta">{{ project.classification }}</span>
+      </div>
+      @for (link of links; track link.url) { <a class="text-link" [href]="link.url">{{ link.label }}</a> }
+    </div>
+    @if (media; as artwork) {
+      <div class="featured-media"><img [ngSrc]="artwork.src" [width]="artwork.width" [height]="artwork.height" [alt]="artwork.alt" priority /></div>
+    } @else if (project.architecture; as architecture) {
+      <app-system-flow [diagram]="architecture" data-xpsys-profile="technical" data-xpsys-mode="dark" />
+    }
+  </header>
+
+  <xpsys-tabs [items]="tabs" [value]="selectedTab()" (valueChange)="selectTab($event)" label="Project sections">
+    <ng-template let-tab>
+      <section class="tab-content">
+        @switch (tab.id) {
+          @case ('overview') {
+            <div class="prose">
+              <h2>About {{ project.name }}</h2>
+              @for (text of project.description; track text) { <p>{{ text }}</p> }
+              <h3>Objectives</h3>
+              <ul>@for (item of project.objectives; track item) { <li>{{ item }}</li> }</ul>
+            </div>
+          }
+          @case ('architecture') {
+            @if (project.architecture; as architecture) {
+              <div class="tab-heading"><h2>Architecture</h2></div>
+              <app-system-flow [diagram]="architecture" />
+            }
+          }
+          @case ('statistics') {
+            <div class="tab-heading"><h2>Statistics</h2></div>
+            @for (dataset of content.datasets; track dataset.id) { <app-dataset-figure [dataset]="dataset" /> }
+          }
+          @case ('roadmap') {
+            <div class="tab-heading"><h2>Roadmap</h2></div>
+            <app-milestone-list [milestones]="content.milestones" />
+          }
+          @case ('insights') {
+            <div class="tab-heading"><h2>Project insights</h2></div>
+            <app-publication-list [publications]="content.publications" />
+          }
+          @case ('gallery') {
+            <div class="tab-heading"><h2>Gallery</h2></div>
+            <div class="gallery">@for (file of content.media; track file.id) { <app-media-figure [media]="file" /> }</div>
+          }
+        }
+      </section>
+    </ng-template>
+  </xpsys-tabs>
+</div>

@@ -1,82 +1,44 @@
-<article>
-  <header class="company-hero">
-    <div class="xpsys-container">
-      <p class="xpsys-kicker text-brand-red">Expert Systems Technology / Company</p>
-      <div class="company-hero__heading">
-        <h1>Systems for work that needs to work.</h1>
-        <p>XpSys builds practical digital systems for organisations that need work to be clearer, more reliable and easier to improve.</p>
-      </div>
-
-      <figure
-        class="company-visual"
-        role="img"
-        aria-label="Software, operations and intelligence working together as one dependable system"
-      >
-        <div class="company-visual__statement">
-          <span>Software, operations</span>
-          <strong>and intelligence.</strong>
-        </div>
-        <div class="company-visual__disciplines" aria-hidden="true">
-          <span>SOFTWARE</span>
-          <span>OPERATIONS</span>
-          <span>INTELLIGENCE</span>
-        </div>
-      </figure>
+<header class="site-width page-heading">
+  <p class="eyebrow">Company / Identity</p>
+  <h1>We build software and systems in Namibia</h1>
+  <p class="intro">Expert Systems Technology develops its own projects and documents the engineering behind them.</p>
+</header>
+<section class="section-rule section-pad" aria-labelledby="mission">
+  <div class="site-width split">
+    <p class="eyebrow">Company / Mission</p>
+    <div class="prose">
+      <h2 id="mission">Make complex information easier to use</h2>
+      <p class="intro">We build tools that help people organise information, understand what matters and use it to solve practical problems.</p>
     </div>
-  </header>
-
-  <section class="company-intro">
-    <div class="xpsys-container">
-      <p class="xpsys-kicker text-brand-red">01 / What XpSys is</p>
-      <p class="company-intro__lead">A practical technology company for operations that need dependable digital foundations.</p>
-      <div class="company-intro__copy">
-        <p>Expert Systems Technology is a Namibian software, data and operational intelligence company. We begin with the real operation: its people, information, decisions and processes.</p>
-        <p>Today, we provide Managed Web Services while developing focused products for operational use. We build, operate and improve systems around the work they need to support.</p>
-      </div>
+  </div>
+</section>
+<section class="section-rule section-pad" aria-labelledby="philosophy">
+  <div class="site-width philosophy">
+    <div class="prose">
+      <p class="eyebrow">Company / Engineering philosophy</p>
+      <h2 id="philosophy">Understand the problem before building</h2>
+      <p>We observe how people work, design around what we find and build a working version. We measure the results and use them to decide what to improve next.</p>
     </div>
-  </section>
-
-  <section class="company-work">
-    <div class="xpsys-container">
-      <header class="company-work__header">
-        <p class="xpsys-kicker text-brand-red">02 / Explore XpSys</p>
-        <h2>A company built around the operation.</h2>
-      </header>
-
-      <div class="company-principles">
-        @for (principle of principles; track principle.code) {
-          <article class="company-principle">
-            <div>
-              <p class="xpsys-kicker text-brand-red">{{ principle.code }}</p>
-              <h3>{{ principle.statement }}</h3>
-            </div>
-            <div class="company-principle__detail">
-              <h4>{{ principle.title }}</h4>
-              <p>{{ principle.description }}</p>
-              <a [routerLink]="principle.path">
-                {{ principle.action }} <span aria-hidden="true">→</span>
-              </a>
-            </div>
-          </article>
-        }
-      </div>
+    <app-system-flow [diagram]="cycle" data-xpsys-profile="technical" data-xpsys-mode="dark" />
+  </div>
+</section>
+<section class="section-rule section-pad" aria-labelledby="direction">
+  <div class="site-width split">
+    <p class="eyebrow">Company / Direction</p>
+    <div class="prose">
+      <h2 id="direction">Build systems people can maintain</h2>
+      <p>We aim to build systems that people can understand, maintain and extend as their needs change. We document our decisions and share lessons other teams can apply.</p>
     </div>
-  </section>
-
-  <section class="company-future">
-    <div class="xpsys-container">
-      <div>
-        <p class="xpsys-kicker text-brand-red">03 / Company direction</p>
-        <h2>Build. Operate. Learn.</h2>
-      </div>
-      <div>
-        <p class="company-future__lead">Build useful systems, operate them responsibly and improve them through real use.</p>
-        <p>We are growing a connected portfolio of products, engineering capability and managed services that creates long-term operational value from Namibia.</p>
-        <div class="company-future__actions">
-          <a routerLink="/services" class="xpsys-button xpsys-button--red">Explore services <span aria-hidden="true">→</span></a>
-          <a routerLink="/contact" class="xpsys-button">Talk to us <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </div>
-  </section>
-</article>
+  </div>
+</section>
+<section class="section-rule section-pad" aria-labelledby="principles">
+  <div class="site-width">
+    <div class="section-title"><p class="eyebrow">Company / Practice</p><h2 id="principles">Engineering principles</h2></div>
+    <dl class="principles">
+      <div><dt>Industriousness</dt><dd>Work steadily and follow through on commitments.</dd></div>
+      <div><dt>Excellence</dt><dd>Test the work, review the details and fix what falls short.</dd></div>
+      <div><dt>Integrity</dt><dd>Be honest about results and take responsibility for how our work affects people.</dd></div>
+    </dl>
+    <a class="text-link" routerLink="/projects">Explore our current projects</a>
+  </div>
+</section>
